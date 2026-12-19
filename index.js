@@ -3,7 +3,7 @@
  *
  * - 只做主界面用的 HTTP 接口（/github-board/*），不注册 Agent 工具、不注入上下文：每步 0 字。
  * - 数据源：GitHub REST API（公开仓库无需授权；自己的仓库与 traffic 数据需要 token）。
- * - token 存在 DSH 的 credentials 服务里（记录键 github-board），不进配置文件、不回传浏览器。
+ * - token 存在 DSH 的 credentials 服务里（记录键 github-board/default），不进配置文件、不回传浏览器。
  * - 发布永远分两步：prepare（生成草稿，读）→ confirm（用户点了确认才 POST /releases）。
  * - 写操作只有「正式发布一个 Release」；不删除、不改仓库设置。
  */
@@ -19,7 +19,7 @@ const execFileAsync = promisify(execFile)
 
 const API = 'https://api.github.com'
 const PREFIX = '/github-board'
-const CRED_KEY = 'github-board'
+const CRED_KEY = 'github-board/default'
 const UA = 'dsh-github-board'
 
 export const inject = []

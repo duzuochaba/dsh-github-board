@@ -108,6 +108,18 @@ async function startMock() {
   return { server, port: server.address().port, calls }
 }
 
+// 真实 DSH credentials 服务（0.3.0-rc.4，dsh-credentials）的记录键语法：
+// "<scope>/<id>" 两段，每段为 /^[a-z][a-z0-9-]*$/。启动时整份凭据文件会按这个
+// 语法校验，任何一条不合法都会让整个文件被拒；旧版 Map 假对象照单全收，所以没拦住。
+const CRED_KEY_SEGMENT = /^[a-z][a-z0-9-]*$/
+function assertCredentialKey(key) {
+  const segments = String(key).split('/')
+  if (segments.length !== 2 || !segments.every((segment) => CRED_KEY_SEGMENT.test(segment))) {
+    throw new TypeError(`credential key "${key}" must be "<scope>/<id>" with each segment matching ${CRED_KEY_SEGMENT}`)
+  }
+  return key
+}
+
 function makeHost(port, options = {}) {
   const routes = []
   const records = new Map()
@@ -123,14 +135,19 @@ function makeHost(port, options = {}) {
       if (name !== 'credentials') return null
       return {
         async readRecord(key) {
+          assertCredentialKey(key)
           return records.get(key)
         },
         async modifyRecord(key, mutate) {
-          const value = await mutate(records.get(key))
+          assertCredentialKey(key)
+          const current = records.get(key)
+          const value = await mutate(current)
+          if (value === undefined) return current
           records.set(key, value)
           return value
         },
         async deleteRecord(key) {
+          assertCredentialKey(key)
           records.delete(key)
         },
       }
@@ -190,6 +207,27 @@ test('未授权：公开仓库可读，traffic 为 null；授权后可读 traffi
     assert.equal(good.json.state.traffic['tester/demo'].clones.count, 2)
     assert.equal(good.json.state.scopes.includes('repo'), true)
     assert.equal(mock.calls.some((c) => c.path === '/user' && c.auth === 'Bearer tester-token'), true)
+  } finally {
+    host.dispose()
+    mock.server.close()
+  }
+})
+
+test('凭据记录键：令牌只写进合法的两段键 github-board/default，读回与删除走同一条', async () => {
+  const mock = await startMock()
+  const host = makeHost(mock.port)
+  try {
+    const saved = await host.call('/auth/token', 'POST', { token: 'tester-token' })
+    assert.equal(saved.status, 200)
+    assert.deepEqual([...host.records.keys()], ['github-board/default'])
+    assert.deepEqual(host.records.get('github-board/default'), { kind: 'api-key', key: 'tester-token' })
+    const state = await host.call('/state')
+    assert.equal(state.status, 200)
+    assert.equal(state.json.authenticated, true)
+
+    const logout = await host.call('/auth/logout', 'POST', {})
+    assert.equal(logout.status, 200)
+    assert.equal(host.records.size, 0)
   } finally {
     host.dispose()
     mock.server.close()

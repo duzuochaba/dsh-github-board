@@ -62,7 +62,7 @@ Open **Open-source board** in the left sidebar:
 
 Authorization is optional: public repositories and stars work without it. Connecting is needed for **14-day views / clones** (GitHub only exposes those to repository admins) and for **Prepare release**.
 
-The token is stored only in the local DSH credentials service (record key `github-board`); it is never written to config files and never sent back to the browser. You can **Disconnect** at any time.
+The token is stored only in the local DSH credentials service (record key `github-board/default`); it is never written to config files and never sent back to the browser. You can **Disconnect** at any time.
 
 ## How the pre-publish review works
 

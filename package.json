@@ -1,6 +1,6 @@
 {
   "name": "dsh-github-board",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "开源看板：在 DSH 主界面查看 GitHub 仓库状态、Star 与 14 天浏览/克隆数据；发布 Release 前先看草稿，点「确认发布」才会发出去。",
   "license": "MIT",

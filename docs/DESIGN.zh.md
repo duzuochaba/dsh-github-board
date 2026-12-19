@@ -67,7 +67,7 @@
 
 ## 7. 安全与隐私
 
-- 令牌存 `ctx.credentials.modifyRecord('github-board', …)`，形如 `{ kind: 'api-key', key }`；只存在 Host 进程内存之外的本机凭据里。
+- 令牌存 `ctx.credentials.modifyRecord('github-board/default', …)`，形如 `{ kind: 'api-key', key }`；只存在 Host 进程内存之外的本机凭据里。
 - 任何接口都不回传 token；`state` 只带 scopes、剩余额度。
 - 路由注册走 `webServer.register`，不传 `auth` → 默认 `required`（需要已认证 Peer）。
 - 只接受同源文档的 fetch（cookie / Peer 由 DSH 维护）。

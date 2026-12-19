@@ -67,7 +67,7 @@ Note: in GitHub REST, `watchers_count` equals the star count; actual watchers ar
 
 ## 7. Security and privacy
 
-- The token is stored via `ctx.credentials.modifyRecord('github-board', …)` as `{ kind: 'api-key', key }`; it exists only in local credentials outside Host process memory.
+- The token is stored via `ctx.credentials.modifyRecord('github-board/default', …)` as `{ kind: 'api-key', key }`; it exists only in local credentials outside Host process memory.
 - No endpoint returns the token; `state` carries only scopes and the remaining quota.
 - Routes are registered via `webServer.register`; omitting `auth` means the default `required` (an authenticated Peer is needed).
 - Only same-origin document fetches are accepted (cookie / Peer are maintained by DSH).
