@@ -100,7 +100,7 @@ DSH Desktop 也可以在 **插件 → 安装 → 选择本地目录** 里指向�
 
 ## 开发与文档
 
-- 设计：见 [`docs/DESIGN.md`](docs/DESIGN.md)
+- 设计：见 [`docs/DESIGN.zh.md`](docs/DESIGN.zh.md)
 - 目录：`index.js`（Host 接口）、`client.js`（主界面）、`locale/`、`icon.svg`、`docs/`
 
 ```sh

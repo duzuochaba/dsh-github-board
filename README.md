@@ -100,7 +100,7 @@ Notes: the repository must exist and you must have push access; a tag conflict i
 
 ## Development and docs
 
-- Design notes: [`docs/DESIGN.md`](docs/DESIGN.md) (Chinese)
+- Design notes: [`docs/DESIGN.md`](docs/DESIGN.md)
 - Layout: `index.js` (Host routes), `client.js` (main panel), `locale/`, `icon.svg`, `docs/`
 
 ```sh
