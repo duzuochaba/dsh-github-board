@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Open-source board">
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#0F1B2D"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="none" stroke="#24344D" stroke-width="1.5"/>
+  <rect x="15" y="36" width="7" height="10" rx="1.8" fill="#B8C4D6"/>
+  <rect x="28" y="28" width="7" height="18" rx="1.8" fill="#D8E1EE"/>
+  <rect x="41" y="21" width="7" height="25" rx="1.8" fill="#F3F7FC"/>
+  <path d="M43.5 9.5l1.35 2.74 3.02.44-2.18 2.13.51 3.01-2.7-1.42-2.7 1.42.51-3.01-2.18-2.13 3.02-.44z" fill="#FFC845"/>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "name": "dsh-github-board",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "开源看板：在 DSH 主界面查看 GitHub 仓库状态、Star 与 14 天浏览/克隆数据；发布 Release 前先看草稿，点「确认发布」才会发出去。",
+  "license": "MIT",
+  "author": "duzuochaba",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duzuochaba/dsh-github-board"
+  },
+  "homepage": "https://github.com/duzuochaba/dsh-github-board#readme",
+  "bugs": {
+    "url": "https://github.com/duzuochaba/dsh-github-board/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "github",
+    "dashboard",
+    "release"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "docs",
+    "test"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check client.js",
+    "test": "node --test test/host.test.mjs"
+  }
+}

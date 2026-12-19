@@ -1,0 +1,10 @@
+- insert:
+    - id: github-board
+      name: dsh-github-board
+      config:
+        user: duzuochaba
+        cacheSeconds: 90
+        trafficSeconds: 600
+        trafficTop: 12
+        publishRoot: ~/Github
+        requirePublishArea: true

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Open-source board",
+    "description": "A GitHub repository board in the DSH main panel: repository status, stars, and 14-day views/clones at a glance. Preparing a release shows a content draft first; a real Release is created only after you click Confirm publish."
+  }
+}
