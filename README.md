@@ -1,118 +1,114 @@
-# 开源看板 · dsh-github-board
+# Open-source board · dsh-github-board
 
-中文 | [English](README.en.md)
+English | [中文](README.zh.md)
 
-DeepSeek Harness（DSH）主界面里的 GitHub 仓库看板：**一屏看仓库状态、Star 与 14 天浏览 / 克隆数据；发 Release 之前先给你看草稿，只有你点「确认发布」才会发出去。**
+A GitHub repository board in the **DeepSeek Harness (DSH) main panel**: see repository status, stars, and 14-day views / clones at a glance. Before a release goes out you get an editable draft — **nothing is published until you tick the confirmation box and click Confirm publish**.
 
-> 给开源作者的个人工作台，不是 Issue / PR 管理控制台。中文界面，零 Agent 工具注入。
+> A personal workbench for open-source authors — not an Issue / PR management console. Chinese-first UI (zh/en strings included), zero Agent tools injected, zero prompt tokens per step.
 
-**它能帮你省什么：** 把「查仓库数据、核对发布内容、点确认发布」收进 DSH 主界面——少在 GitHub 页面之间来回切，也少一次手滑发错 Release。
+**What it saves you:** repo stats, release prep and the explicit confirm-publish step in one DSH panel — less tab-hopping and fewer accidental releases.
 
 
-## 它长什么样
+## What it looks like
 
-- 左栏出现「开源看板」入口，点开是主界面面板。
-- 顶部账号条：头像、账号名、是否已授权；右上角「刷新」。
-- 四张数字卡：仓库数、Star 总数、Fork 总数、14 天浏览（未授权显示「—」）。
-- 仓库卡片：名字、简介、公开 / 私有、Star / Fork / 14 天浏览 / 14 天克隆、语言、最近推送时间、话题标签。
-- 「准备发布」→ 发布前确认页：可改的版本标签、标题、发布说明（Markdown），开源检查清单，待发布提交列表；勾选「我已核对…」后点「确认发布」。
+- A new entry, **开源看板 (Open-source board)**, appears in the left sidebar; clicking it opens the main-panel page.
+- Account strip: avatar, account name, connection status; a Refresh button on the right.
+- Four KPI cards: repositories, total stars, total forks, 14-day views (— until connected).
+- Repository cards: name, description, visibility, stars / forks / 14-day views / 14-day clones, language, last push, topics.
+- **Prepare release** → the pre-publish review page: editable tag, title, release notes (Markdown), open-source checklist, commit list; tick "I have checked the tag, title and release notes", then click **Confirm publish**.
 
-![开源看板主界面：仓库与 14 天数据](docs/screenshot.jpg)
+![Main board with demo repositories and 14-day data](docs/screenshot.jpg)
 
-![发布前确认页：标签、标题、发布说明、检查清单与确认勾选](docs/draft-preview.jpg)
+![Pre-publish review page with tag, title, notes, checklist and confirmation](docs/draft-preview.jpg)
 
-> 截图是 DSH Desktop 真界面的示例画面：账号与仓库均为**虚构演示数据**（example-maker / dsh-demo-kit 等），不代表任何真实用户。
+> The screenshots are the real DSH Desktop UI showing **fictional demo data** (example-maker / dsh-demo-kit etc.). They do not represent any real user.
 
-## 安装
+## Install
 
 ```sh
-# 从 GitHub 直装
+# straight from GitHub
 dsh plugin --profile desktop add github:duzuochaba/dsh-github-board
 
-# 或 npm（发布后）
+# or from npm (after publishing)
 dsh plugin --profile desktop add dsh-github-board
 ```
 
-DSH Desktop 也可以在 **插件 → 安装 → 选择本地目录** 里指向这个目录。
+In DSH Desktop you can also use **Plugins → Add → choose a local directory** and point it at this folder.
 
-要求：DSH `^0.3.0-rc.4`（见 `package.json` 的 `engines.dsh`）。
+Requires DSH `^0.3.0-rc.4` (see `engines.dsh` in `package.json`).
 
-## 发布区副本（固定机制）
+## Publish-area copies (a fixed mechanism)
 
-对外公开的代码放在一个独立的**发布区**文件夹里（默认 `~/Github/`）：每个子文件夹 = 一个公开仓库的副本，自带 `package.json` 与 git 历史。
+Public code lives in a separate **publish area** (default `~/Github/`): each subfolder is a copy of one public repository with its own `package.json` and git history.
 
-它**不是**你在用的插件目录（例如 `~/智能体/插件/`）。公开副本是快照，可以落后于真实在用的版本——GitHub 的作用是建立 IP，不要求和本机在用版本同步。
+It is **not** your in-use plugin directory (e.g. `~/智能体/插件/`). A public copy is a snapshot and may lag behind the version you actually use — GitHub is for building IP, not for staying in lockstep with your working tree.
 
-看板把这个约定做成了固定机制：
+The board turns this convention into a fixed mechanism:
 
-- `publishRoot`（默认 `~/Github`）：只从这里的子目录读发布副本；
-- 主界面「发布区副本」列出每份副本的目录名、版本、最后提交；有未提交修改会标出；
-- 「准备发布」时必须在该目录找到同名（或 `package.json` name 同名）的副本，否则报错、不出草稿；
-- 草稿页显示本地发布副本的路径 / 版本 / 提交，检查清单里多一项「发布区副本」；
-- `requirePublishArea: false` 可以关掉这个门槛（默认 `true`）。
+- `publishRoot` (default `~/Github`): publish copies are read only from subfolders here;
+- the main panel lists the copies (folder name, version, last commit; uncommitted changes are flagged);
+- **Prepare release** requires a copy with the same folder name or `package.json` name inside the area, otherwise it errors out without creating a draft;
+- the draft page shows the local copy's path / version / commit, and the checklist gets a "publish-area copy" item;
+- set `requirePublishArea: false` to turn the gate off (default `true`).
 
-发布区副本只被**只读**扫描；插件不会改这些文件夹。同步哪一版到发布区，由你决定。
+Publish-area copies are scanned **read-only**; the plugin never changes those folders. Which snapshot to promote is up to you.
 
-## 连接 GitHub
+## Connect GitHub
 
-打开左栏「开源看板」：
+Open **Open-source board** in the left sidebar:
 
-1. 点「读取本机 GitHub CLI 登录」——前提是这台机器已经 `gh auth login`（它会自动拿到 `gh auth token`）；
-2. 或点「改用 GitHub Token」，粘贴一个有 `repo` 权限的 Personal Access Token。
+1. Click **Read local GitHub CLI sign-in** — requires `gh auth login` to have been run on this machine (it reads `gh auth token`).
+2. Or click **Use a GitHub token** and paste a Personal Access Token with `repo` scope.
 
-授权不是必须的：不授权也能看公开仓库和 Star。只有连接之后才能看 **14 天浏览 / 克隆**（GitHub 只给仓库管理员看这些数据）并使用「准备发布」。
+Authorization is optional: public repositories and stars work without it. Connecting is needed for **14-day views / clones** (GitHub only exposes those to repository admins) and for **Prepare release**.
 
-令牌只保存在本机 DSH 的 credentials 服务里（记录键 `github-board`），不会写入配置文件，也不会回传给浏览器。面板可以随时「断开授权」。
+The token is stored only in the local DSH credentials service (record key `github-board`); it is never written to config files and never sent back to the browser. You can **Disconnect** at any time.
 
-## 发布前确认是怎么工作的
+## How the pre-publish review works
 
-1. 在仓库卡片上点「准备发布」。Host 读取仓库、最近一次 Release、最近 20 条提交与 `package.json` 的版本号，**只生成一份草稿**——什么都不发。
-2. 页面显示将发布的内容：标签（自动建议下一个版本号）、标题、发布说明（从上次发布之后的提交自动生成）、检查清单（简介 / 许可证 / 话题标签 / README / 公开仓库）、提交列表。
-3. 你可以改标签、标题和发布说明。修改任何字段后，确认勾选框会清空。
-4. 勾选「我已核对标签、标题和发布说明」，点「确认发布」。
-5. Host 才调用 GitHub `POST /repos/{owner}/{repo}/releases`：用默认分支的最新提交打一个 tag，创建一个正式 Release（不是草稿），然后返回 Release 链接。
+1. Click **Prepare release** on a repository card. The Host reads the repo, its latest Release, the last 20 commits and `package.json`'s version, and **creates a draft only** — nothing is sent.
+2. The page shows exactly what will be published: tag (next version suggested), title, release notes (generated from commits since the last release), checklist (description / license / topics / README / public repo) and the commit list.
+3. You may edit tag, title and notes. Editing any field clears the confirmation box.
+4. Tick **I have checked the tag, title and release notes**, then click **Confirm publish**.
+5. Only then does the Host call GitHub `POST /repos/{owner}/{repo}/releases`: it tags the latest commit on the default branch, creates a real Release (not a draft), and returns the Release URL.
 
-注意：仓库必须已经存在且你有写权限；标签冲突时 GitHub 会拒绝（422），草稿会留在原处；插件**不提供**删除 Release、改仓库设置或删除仓库的操作。发布之后页面会显示 GitHub 上的 Release 链接。
+Notes: the repository must exist and you must have push access; a tag conflict is rejected by GitHub (422) and the draft stays; the plugin **does not** delete releases or change repository settings. After publishing, the page shows the Release link on GitHub.
 
-## 设置（`cordis.patch.yml`）
+## Settings (`cordis.patch.yml`)
 
 ```yaml
 - insert:
     - id: github-board
       name: dsh-github-board
       config:
-        user: duzuochaba       # 未授权时看谁的公开仓库
-        cacheSeconds: 90        # 仓库列表缓存秒数
-        trafficSeconds: 600     # 浏览 / 克隆数据缓存秒数
-        trafficTop: 12          # 最多为多少个有写权限的仓库取 traffic
-        publishRoot: ~/Github   # 对外发布区：每个子文件夹 = 一份公开快照
-        requirePublishArea: true # 草稿必须能找到发布区副本（默认开）
-        # apiBase: https://api.github.com  # 仅供测试/自托管改网关
+        user: duzuochaba       # whose public repos are shown before connecting
+        cacheSeconds: 90        # repository list cache (seconds)
+        trafficSeconds: 600     # traffic cache (seconds)
+        trafficTop: 12          # max repositories with push access to fetch traffic for
+        publishRoot: ~/Github   # public publish area: each subfolder is one public snapshot
+        requirePublishArea: true # drafts must have a publish-area copy (default on)
+        # apiBase: https://api.github.com  # tests / self-hosted gateways only
 ```
 
-## 成本与边界
+## Cost and boundaries
 
-- **每步注入：0 字。** 不注册 Agent 工具、不注入系统提示，界面数据只走 `/github-board/*` HTTP 接口。
-- **仓库接口需要认证。** 未授权：60 次/小时；用 token：5,000 次/小时。面板带缓存并显示剩余额度。
-- **traffic 数据只有最近 14 天**，由 GitHub 提供，且只对仓库管理员可见；没有写权限的仓库显示「—」。
-- 只创建 Release；不删除、不改仓库、不操作 Issue / PR。
-- 数据只在浏览器 ↔ 本机 DSH 之间走；Host 直接访问 `https://api.github.com`。
+- **Per-step injection: 0 characters.** No Agent tools, no system-prompt injection; the UI only talks to `/github-board/*` HTTP routes.
+- **GitHub API limits:** 60 requests/hour unauthenticated, 5,000 requests/hour with a token. The board caches data and shows the remaining quota.
+- **Traffic covers the last 14 days only**, is provided by GitHub, and is visible to repository admins; repositories without push access show —.
+- Only Release creation is supported. No deletes, no repository setting changes, no Issue / PR operations.
+- Data flows only between the browser and the local DSH Host; the Host calls `https://api.github.com` directly.
 
-## 开发与文档
+## Development and docs
 
-- 设计：见 [`docs/DESIGN.md`](docs/DESIGN.md)
-- 目录：`index.js`（Host 接口）、`client.js`（主界面）、`locale/`、`icon.svg`、`docs/`
+- Design notes: [`docs/DESIGN.md`](docs/DESIGN.md) (Chinese)
+- Layout: `index.js` (Host routes), `client.js` (main panel), `locale/`, `icon.svg`, `docs/`
 
 ```sh
 npm run check    # node --check index.js && node --check client.js
-npm test         # 本地 mock GitHub API：未授权/授权、草稿、确认、拒绝、防重复发
+npm test         # local mock GitHub API: unauthenticated/authenticated, draft, confirm, refusal, double-publish guard
 ```
 
-`test/host.test.mjs` 不联网、不真发布：mock 了 `/user`、`/user/repos`、traffic、draft 所需接口和 `POST /releases`，断言「未勾确认不发」「勾了才 POST 一次」「重复确认 409」。
-
-## 语言
-
-[English README](README.en.md)
+`test/host.test.mjs` uses no network and publishes nothing: it mocks `/user`, `/user/repos`, traffic, the draft endpoints and `POST /releases`, and asserts "no POST without confirmation", "exactly one POST after confirmation", "repeat confirmation → 409".
 
 ## License
 
